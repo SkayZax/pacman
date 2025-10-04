@@ -1,11 +1,8 @@
-package fr.univartois.butinfo.r304.pacman.model;
+package fr.univartois.butinfo.r304.pacman.model.animated;
 
-import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.IAnimated;
+import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import javafx.beans.property.BooleanProperty;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.ObjectProperty;
-import javafx.scene.image.Image;
 
 import java.util.Random;
 
@@ -44,6 +41,7 @@ public class Ghost extends AbstractAnimated {
     }
 
 
+
     @Override
     public void onDestruction()
         {
@@ -58,36 +56,9 @@ public class Ghost extends AbstractAnimated {
 
 
 
-    
-    @Override
-    public boolean onStep(long delta)
-        {
-            Random random = new Random();
-            random.nextInt(4);
-            switch (random.nextInt(4)) {
-                case 0:
-                    this.setX(this.getX() - 1);
-
-                case 1:
-                    this.setX(this.getX() + 1);
-
-                case 2:
-                    this.setY(this.getY() - 1);
-
-                case 3:
-                    this.setY(this.getY() + 1);
-
-            }
-            return true;
-
-        }
 
 
 
-    @Override
-    public void onCollisionWith(IAnimated other) {
-
-    }
 
 
 }
