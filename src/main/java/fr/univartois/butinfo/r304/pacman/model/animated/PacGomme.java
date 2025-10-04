@@ -29,6 +29,10 @@ public class PacGomme extends AbstractAnimated {
         // Rien à faire
     }
 
+    public PacmanGame getGame() {
+        return game;
+    }
+
     @Override
     public void onCollisionWithPacGomme(PacGomme pacGomme) {
         // Rien à faire
