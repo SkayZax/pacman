@@ -1,5 +1,13 @@
 # *Pac-Man* en JavaFX
 
+## Auteur(s)
+Hugo Cossart
+Aya Khemmou
+Loïck Davi
+Mathis Poirier
+
+Chef de projet : Hugo Cossart
+
 ## Description
 
 Ce projet fournit une implémentation de base du jeu *Pac-Man* en *JavaFX*.
