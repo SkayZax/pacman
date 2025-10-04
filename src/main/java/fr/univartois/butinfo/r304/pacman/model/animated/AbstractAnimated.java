@@ -102,6 +102,21 @@ public abstract class AbstractAnimated implements IAnimated {
         this.image.bind(this.sprite.get().imageProperty());
     }
 
+    @Override
+    public void onCollisionWithPacman(Pacman pacman) {
+        // Par défaut, ne fait rien
+    }
+
+    @Override
+    public void onCollisionWithGhost(Ghost ghost) {
+        // Par défaut, ne fait rien
+    }
+
+    @Override
+    public void onCollisionWithPacGomme(PacGomme pacGomme) {
+        // Par défaut, ne fait rien
+    }
+
     /*
      * (non-Javadoc)
      *
