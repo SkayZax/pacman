@@ -1,161 +1,93 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.scene.image.Image;
 
-public class Ghost implements IAnimated{
+import java.util.Random;
 
-    int xPosition;
-    int yPosition;
-    Sprite sprite;
-    PacmanGame game;
-    double speedHorizontal;
-    double speedVertical;
-    boolean destroyed;
+public class Ghost extends AbstractAnimated {
 
-    public Ghost(PacmanGame game, int xPosition, int yPosition, Sprite sprite,double speedHorizontal,double speedVertical , boolean destroyed){
-        this.game = game;
-        this.xPosition = xPosition;
-        this.yPosition = yPosition;
-        this.sprite = sprite;
-        this.destroyed = destroyed;
+    public enum ghostColor{
+        RED("red"),
+        PINK("pink"),
+        BLUE("BLUE");
+        private final String colorName;
 
-    }
-    @Override
-    public int getWidth() {
-        return this.sprite.getWidth();
-    }
+        private ghostColor(String colorName) {
+            this.colorName = colorName;
+        }
 
-    @Override
-    public int getHeight() {
-        return this.sprite.getHeight();
-    }
+        public String getColorName() {
+            return colorName;
+        }
 
-    @Override
-    public void setX(double xPosition) {
-        this.xPosition = (int) xPosition;
-    }
-
-    @Override
-    public int getX() {
-        return xPosition;
-    }
-
-    @Override
-    public DoubleProperty xProperty() {
-        return null;
-    }
-
-    @Override
-    public void setY(double yPosition) {
-        this.yPosition = (int) yPosition;
 
     }
 
-    @Override
-    public int getY() {
-        return this.yPosition;
-    }
+    /**
+     * Crée une nouvelle instance de AbstractAnimated.
+     *
+     * @param game      Le jeu dans lequel l'objet animé évolue.
+     * @param xPosition La position en x initiale de l'objet animé.
+     * @param yPosition La position en y initiale de l'objet animé.
+     * @param sprite    L'instance de {@link Sprite} représentant l'objet animé.
+     */
 
-    @Override
-    public DoubleProperty yProperty() {
-        return null;
-    }
 
-    @Override
-    public void setHorizontalSpeed(double speed) {
-       this.speedHorizontal = speed;    }
-
-    @Override
-    public double getHorizontalSpeed() {
-        return speedHorizontal;
-    }
-
-    @Override
-    public void setVerticalSpeed(double speed) {
-        this.speedVertical = speed;
-    }
-
-    @Override
-    public double getVerticalSpeed() {
-        return speedVertical;
-    }
-
-    @Override
-    public void setSprite(Sprite sprite) {
-        this.sprite = sprite;
-    }
-
-    @Override
-    public Sprite getSprite() {
-        return this.sprite;
-    }
-
-    @Override
-    public ObjectProperty<Sprite> spriteProperty() {
-        return null;
-    }
-
-    @Override
-    public ObjectProperty<Image> imageProperty() {
-        return null;
-    }
-
-    @Override
-    public void setDestroyed(boolean destroyed) {
-        this.destroyed = destroyed;
-    }
-
-    @Override
-    public boolean isDestroyed() {
-        return destroyed;
-    }
-
-    @Override
-    public BooleanProperty destroyedProperty() {
-        return null;
-    }
-
-    @Override
-    public void onCreation() {
+    protected Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+        super(game, xPosition, yPosition, sprite);
 
     }
 
-    @Override
-    public void onSpawn() {
-
-    }
 
     @Override
-    public boolean onStep(long timeDelta) {
-        return false;
+    public void onDestruction()
+        {
+        super.onDestruction();
     }
 
-    @Override
-    public boolean isCollidingWith(IAnimated other) {
-        return false;
-    }
-
-    @Override
-    public void onCollisionWith(IAnimated other) {
-
-    }
 
     @Override
     public void onDespawn() {
 
     }
 
+
+
+    
     @Override
-    public void onDestruction() {
+    public boolean onStep(long delta)
+        {
+            Random random = new Random();
+            random.nextInt(4);
+            switch (random.nextInt(4)) {
+                case 0:
+                    this.setX(this.getX() - 1);
+
+                case 1:
+                    this.setX(this.getX() + 1);
+
+                case 2:
+                    this.setY(this.getY() - 1);
+
+                case 3:
+                    this.setY(this.getY() + 1);
+
+            }
+            return true;
+
+        }
+
+
+
+    @Override
+    public void onCollisionWith(IAnimated other) {
 
     }
 
-    @Override
-    public IAnimated self() {
-        return null;
-    }
+
 }
