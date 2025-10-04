@@ -32,6 +32,11 @@ import javafx.scene.image.Image;
  */
 public interface IAnimated {
 
+
+    void onCollisionWithPacman(Pacman pacman);
+    void onCollisionWithGhost(Ghost ghost);
+    void onCollisionWithPacGomme(PacGomme pacGomme);
+
     /**
      * Donne la largeur de cet objet animé.
      *
