@@ -35,11 +35,18 @@ public class Ghost extends AbstractAnimated {
      */
 
 
-    protected Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite) {
+    private final ghostColor color;
+
+    protected Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite,ghostColor color) {
         super(game, xPosition, yPosition, sprite);
+        this.color = color;
 
     }
 
+
+    public ghostColor getColor() {
+        return color;
+    }
 
 
     @Override
@@ -53,6 +60,10 @@ public class Ghost extends AbstractAnimated {
     public void onDespawn() {
 
     }
+
+
+
+
 
 
 
