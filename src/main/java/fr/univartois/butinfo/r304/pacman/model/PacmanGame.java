@@ -69,7 +69,8 @@ public final class PacmanGame {
      * Le personnage du joueur.
      */
     // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
-    private IAnimated player;
+
+    private PacMan player;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -191,7 +192,8 @@ public final class PacmanGame {
         clearAnimated();
 
         // TODO On crée le joueur sur la carte.
-        player = null;
+        Sprite pacmanSprite = spriteStore.getSprite("pacman");
+        this.player = new PacMan(this,0,0,pacmanSprite,3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
@@ -210,8 +212,9 @@ public final class PacmanGame {
      */
     private void initStatistics() {
         // TODO Lier les propriétés du joueur avec celles du contrôleur.
-        controller.bindLife(null);
-        controller.bindScore(null);
+
+        controller.bindLife(player.lifeProperty());
+        controller.bindScore(player.scoreProperty());
     }
 
     /**
