@@ -3,6 +3,7 @@ package fr.univartois.butinfo.r304.pacman.model.animated;
 import fr.univartois.butinfo.r304.pacman.model.IAnimated;
 import fr.univartois.butinfo.r304.pacman.model.PacmanGame;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 
 import java.util.Random;
 
@@ -37,11 +38,11 @@ public class Ghost extends AbstractAnimated {
 
     private final ghostColor color;
 
-    protected Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite,ghostColor color) {
+    public  Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite,ghostColor color) {
         super(game, xPosition, yPosition, sprite);
         this.color = color;
-
     }
+
 
 
     public ghostColor getColor() {
@@ -60,6 +61,8 @@ public class Ghost extends AbstractAnimated {
     public void onDespawn() {
 
     }
+
+
 
 
 

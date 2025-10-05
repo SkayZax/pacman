@@ -200,7 +200,7 @@ public final class PacmanGame {
         for (int i = 0; i < nbGhosts; i++) {
             // TODO Créez un fantôme en utilisant votre implémentation.
 
-            Ghost ghost = null;
+            Ghost ghost = new Ghost(this,5,5,null, Ghost.ghostColor.BLUE);
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
