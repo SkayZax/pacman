@@ -16,6 +16,7 @@
 
 package fr.univartois.butinfo.r304.pacman.model;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
@@ -31,6 +32,8 @@ import javafx.scene.image.Image;
  * @version 0.1.0
  */
 public interface IAnimated {
+
+
 
     /**
      * Donne la largeur de cet objet animé.

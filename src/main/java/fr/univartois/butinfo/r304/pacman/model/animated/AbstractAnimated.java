@@ -102,6 +102,8 @@ public abstract class AbstractAnimated implements IAnimated {
         this.image.bind(this.sprite.get().imageProperty());
     }
 
+
+
     /*
      * (non-Javadoc)
      *
@@ -352,6 +354,7 @@ public abstract class AbstractAnimated implements IAnimated {
         return true;
     }
 
+
     /**
      * Vérifie si la nouvelle position de l'objet est sur un mur.
      *
@@ -412,6 +415,11 @@ public abstract class AbstractAnimated implements IAnimated {
     @Override
     public void onDespawn() {
         // Par défaut, cette méthode ne fait rien.
+    }
+
+    @Override
+    public  void onCollisionWith(IAnimated other){
+        //cette methode par default ne fait rien
     }
 
     /*
