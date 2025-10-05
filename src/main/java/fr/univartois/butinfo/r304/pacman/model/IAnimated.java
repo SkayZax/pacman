@@ -35,7 +35,6 @@ public interface IAnimated {
 
 
 
-
     /**
      * Donne la largeur de cet objet animé.
      *

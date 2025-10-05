@@ -102,6 +102,8 @@ public abstract class AbstractAnimated implements IAnimated {
         this.image.bind(this.sprite.get().imageProperty());
     }
 
+
+
     /*
      * (non-Javadoc)
      *
