@@ -205,7 +205,6 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
-        // TODO On crée le joueur sur la carte.
         Sprite pacmanSprite = spriteStore.getSprite("pacman");
         this.player = new PacMan(this,0,0,pacmanSprite,3);
         animatedObjects.add(player);
@@ -213,8 +212,6 @@ public final class PacmanGame {
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
-
             Ghost ghost = new Ghost(this,5,5,null, Ghost.ghostColor.BLUE);
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
