@@ -10,6 +10,17 @@ public class GameMapGenerator {
     }
 
     public GameMap generateMap() {
-        return new GameMap(this.height, this.width);
+        // Création de la carte
+        GameMap carte = new GameMap(this.height, this.width);
+
+        // Initialisation de la carte avec les cellules vides
+        for (int i=0; i<this.height; i++) {
+            for (int j=0; j<this.width; j++) {
+                carte.setAt(i, j, new Cell(i, j));
+            }
+        }
+
+        // Renvoie de la carte
+        return carte;
     }
 }
