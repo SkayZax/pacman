@@ -23,8 +23,10 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.animation.AnimationTimer;
 
 /**
@@ -35,6 +37,12 @@ import javafx.animation.AnimationTimer;
  * @version 0.1.0
  */
 public final class PacmanGame {
+
+
+    /**
+     * Le store des sprites du jeu.
+     */
+    public static final ISpriteStore SPRITE_STORE = new SpriteStore();
 
     /**
      * Le génarateur de nombres aléatoires utilisé dans le jeu.
@@ -171,8 +179,13 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-        return null;
+        int taille_sprite = SPRITE_STORE.getSpriteSize();
+
+        int nb_colonnes = this.width / taille_sprite;
+        int nb_lignes = this.height / taille_sprite;
+
+        GameMapGenerator mapGenerator = new GameMapGenerator(nb_colonnes, nb_lignes);
+        return mapGenerator.generateMap();
     }
 
     /**
