@@ -9,6 +9,7 @@ public class GameMapGenerator {
     private final SpriteStore SPRITE_STORE = new SpriteStore();
     private final Sprite wallSprite = SPRITE_STORE.getSprite("wall");
     private final Wall wall = new Wall(wallSprite);
+    private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
 
     public GameMapGenerator(int width, int height) {
         this.width = width;
@@ -19,14 +20,25 @@ public class GameMapGenerator {
         // Création de la carte
         GameMap carte = new GameMap(this.height, this.width);
 
-        // Coté gauche
+        // Génération des contours 'wall'
+        for (int i=0; i<this.width; i++) {
+            carte.setAt(0, i, new Cell(wall));
+        }
+        for (int i=0; i<this.width; i++) {
+            carte.setAt(this.height-1, i, new Cell(wall));
+        }
         for (int i=0; i<this.height; i++) {
             carte.setAt(i, 0, new Cell(wall));
         }
-
-        // Coté gauche
         for (int i=0; i<this.height; i++) {
-            carte.setAt(i, this.width-1, new Cell(wall));
+            carte.setAt(i, width-1, new Cell(wall));
+        }
+
+        // Génération de l'intérieur 'path'
+        for (int i=1; i<this.height-1; i++) {
+            for (int j=1; j<this.width-1; j++) {
+                carte.setAt(i, j, new Cell(pathSprite));
+            }
         }
 
         // Renvoie de la carte
