@@ -21,12 +21,17 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
-import fr.univartois.butinfo.r304.pacman.model.animated.GhostColor;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGomme;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
+import fr.univartois.butinfo.r304.pacman.model.map.GameMapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.animation.AnimationTimer;
+import org.w3c.dom.ranges.RangeException;
+
+import javax.naming.LimitExceededException;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -172,14 +177,19 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        // TODO Utilisez le générateur de cartes que vous avez écrit pour créer une carte.
-        return null;
+        int taille_sprite = spriteStore.getSpriteSize();
+
+        int nb_colonnes = this.width / taille_sprite;
+        int nb_lignes = this.height / taille_sprite;
+
+        GameMapGenerator mapGenerator = new GameMapGenerator(nb_colonnes, nb_lignes);
+        return mapGenerator.generateMap();
     }
 
     /**
      * Démarre la partie de Pac-Man.
      */
-    public void start() {
+    public void start() throws Exception {
         prepare();
         createAnimated();
         initStatistics();
@@ -189,24 +199,35 @@ public final class PacmanGame {
     /**
      * Crée les différents objets animés présents au début de la partie.
      */
-    private void createAnimated() {
+    private void createAnimated() throws Exception {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
-        // TODO On crée le joueur sur la carte.
-        Sprite pacmanSprite = spriteStore.getSprite("pacman");
+        Sprite pacmanSprite = spriteStore.getSprite("pacman/open");
         this.player = new PacMan(this,0,0,pacmanSprite,3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
-        for (int i = 0; i < nbGhosts; i++) {
-            // TODO Créez un fantôme en utilisant votre implémentation.
+        if (this.gameMap.getEmptyCells().size() >= nbGhosts) {
+            for (int i = 0; i < nbGhosts; i++) {
+                Sprite ghostSprite = spriteStore.getSprite("ghosts/red/1");
+                Ghost ghost = new Ghost(this,5,5,ghostSprite, Ghost.ghostColor.RED);
+                ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
+                animatedObjects.add(ghost);
+                spawnAnimated(ghost);
+            }
+        } else {
+            throw new Exception("Le nombre de fantomes ne peut être supérieur au nombre de cases disponibles sur la carte de jeu.");
+        }
 
-            Ghost ghost = new Ghost(this,5,5,null, GhostColor.BLUE,1.5);
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
-            spawnAnimated(ghost);
+        // Création des pac-gommes
+        for (Cell emptyCell: this.gameMap.getEmptyCells()) {
+            Sprite pacGommeSprite = spriteStore.getSprite("pacgum");
+            int x = emptyCell.getColumn() * spriteStore.getSpriteSize();
+            int y = emptyCell.getRow() * spriteStore.getSpriteSize();
+            PacGomme gum = new PacGomme(this, x, y, pacGommeSprite);
+            addAnimated(gum);
         }
     }
 
@@ -214,8 +235,6 @@ public final class PacmanGame {
      * Initialise les statistiques de cette partie.
      */
     private void initStatistics() {
-        // TODO Lier les propriétés du joueur avec celles du contrôleur.
-
         controller.bindLife(player.lifeProperty());
         controller.bindScore(player.scoreProperty());
     }
