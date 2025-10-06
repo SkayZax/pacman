@@ -20,6 +20,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
+import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
@@ -69,7 +70,8 @@ public final class PacmanGame {
      * Le personnage du joueur.
      */
     // TODO Adaptez le type de cet attribut pour correspondre à votre implémentation.
-    private IAnimated player;
+
+    private PacMan player;
 
     /**
      * Le nombre de fantômes initialement dans le jeu.
@@ -191,14 +193,16 @@ public final class PacmanGame {
         clearAnimated();
 
         // TODO On crée le joueur sur la carte.
-        player = null;
+        Sprite pacmanSprite = spriteStore.getSprite("pacman");
+        this.player = new PacMan(this,0,0,pacmanSprite,3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
             // TODO Créez un fantôme en utilisant votre implémentation.
-            IAnimated ghost = null;
+
+            Ghost ghost = new Ghost(this,5,5,null, Ghost.ghostColor.BLUE);
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
@@ -210,8 +214,9 @@ public final class PacmanGame {
      */
     private void initStatistics() {
         // TODO Lier les propriétés du joueur avec celles du contrôleur.
-        controller.bindLife(null);
-        controller.bindScore(null);
+
+        controller.bindLife(player.lifeProperty());
+        controller.bindScore(player.scoreProperty());
     }
 
     /**
