@@ -120,7 +120,11 @@ public final class PacmanController implements IPacmanController {
                 // La partie démarre à la première touche appuyée.
                 started = true;
                 message.setVisible(false);
-                game.start();
+                try {
+                    game.start();
+                } catch (Exception ex) {
+                    throw new RuntimeException(ex);
+                }
             }
         });
 

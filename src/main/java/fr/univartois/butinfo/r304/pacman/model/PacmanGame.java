@@ -29,6 +29,9 @@ import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.animation.AnimationTimer;
+import org.w3c.dom.ranges.RangeException;
+
+import javax.naming.LimitExceededException;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -186,7 +189,7 @@ public final class PacmanGame {
     /**
      * Démarre la partie de Pac-Man.
      */
-    public void start() {
+    public void start() throws Exception {
         prepare();
         createAnimated();
         initStatistics();
@@ -196,7 +199,7 @@ public final class PacmanGame {
     /**
      * Crée les différents objets animés présents au début de la partie.
      */
-    private void createAnimated() {
+    private void createAnimated() throws Exception {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
@@ -206,12 +209,16 @@ public final class PacmanGame {
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
-        for (int i = 0; i < nbGhosts; i++) {
-            Sprite ghostSprite = spriteStore.getSprite("ghosts/blue/1");
-            Ghost ghost = new Ghost(this,5,5,ghostSprite, Ghost.ghostColor.BLUE);
-            ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
-            animatedObjects.add(ghost);
-            spawnAnimated(ghost);
+        if (this.gameMap.getEmptyCells().size() >= nbGhosts) {
+            for (int i = 0; i < nbGhosts; i++) {
+                Sprite ghostSprite = spriteStore.getSprite("ghosts/red/1");
+                Ghost ghost = new Ghost(this,5,5,ghostSprite, Ghost.ghostColor.RED);
+                ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
+                animatedObjects.add(ghost);
+                spawnAnimated(ghost);
+            }
+        } else {
+            throw new Exception("Le nombre de fantomes ne peut être supérieur au nombre de cases disponibles sur la carte de jeu.");
         }
 
         // Création des pac-gommes
