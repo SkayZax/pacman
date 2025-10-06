@@ -201,16 +201,14 @@ public final class PacmanGame {
         clearAnimated();
 
         Sprite pacmanSprite = spriteStore.getSprite("pacman/open");
-        this.player = new PacMan(this,0,0, pacmanSprite,3);
-        animatedObjects.add(player);
+        this.player = new PacMan(this,0,0,pacmanSprite,3);
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
         if (this.gameMap.getEmptyCells().size() >= nbGhosts) {
             for (int i = 0; i < nbGhosts; i++) {
                 Sprite ghostSprite = spriteStore.getSprite("ghosts/red/1");
-                Ghost ghost = new Ghost(this,5,5, ghostSprite, GhostColor.RED, DEFAULT_SPEED * 0.8);
-                animatedObjects.add(ghost);
+                Ghost ghost = new Ghost(this,5,5,ghostSprite, GhostColor.RED, DEFAULT_SPEED * 0.8);
                 spawnAnimated(ghost);
             }
         } else {
