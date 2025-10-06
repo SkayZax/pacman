@@ -21,17 +21,14 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
+import fr.univartois.butinfo.r304.pacman.model.animated.GhostColor;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacGomme;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMapGenerator;
 import fr.univartois.butinfo.r304.pacman.view.ISpriteStore;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
-import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
 import javafx.animation.AnimationTimer;
-import org.w3c.dom.ranges.RangeException;
-
-import javax.naming.LimitExceededException;
 
 /**
  * La classe {@link PacmanGame} gère une partie du jeu Pac-Man.
@@ -204,7 +201,7 @@ public final class PacmanGame {
         clearAnimated();
 
         Sprite pacmanSprite = spriteStore.getSprite("pacman/open");
-        this.player = new PacMan(this,0,0,pacmanSprite,3);
+        this.player = new PacMan(this,0,0, pacmanSprite,3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
@@ -212,8 +209,7 @@ public final class PacmanGame {
         if (this.gameMap.getEmptyCells().size() >= nbGhosts) {
             for (int i = 0; i < nbGhosts; i++) {
                 Sprite ghostSprite = spriteStore.getSprite("ghosts/red/1");
-                Ghost ghost = new Ghost(this,5,5,ghostSprite, Ghost.ghostColor.RED);
-                ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
+                Ghost ghost = new Ghost(this,5,5, ghostSprite, GhostColor.RED, DEFAULT_SPEED * 0.8);
                 animatedObjects.add(ghost);
                 spawnAnimated(ghost);
             }
