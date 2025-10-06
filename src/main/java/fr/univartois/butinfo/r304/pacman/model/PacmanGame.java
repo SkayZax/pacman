@@ -21,6 +21,7 @@ import java.util.Random;
 import java.util.concurrent.CopyOnWriteArrayList;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
+import fr.univartois.butinfo.r304.pacman.model.animated.PacGomme;
 import fr.univartois.butinfo.r304.pacman.model.map.Cell;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMap;
 import fr.univartois.butinfo.r304.pacman.model.map.GameMapGenerator;
@@ -37,12 +38,6 @@ import javafx.animation.AnimationTimer;
  * @version 0.1.0
  */
 public final class PacmanGame {
-
-
-    /**
-     * Le store des sprites du jeu.
-     */
-    public static final ISpriteStore SPRITE_STORE = new SpriteStore();
 
     /**
      * Le génarateur de nombres aléatoires utilisé dans le jeu.
@@ -179,7 +174,7 @@ public final class PacmanGame {
      * @return La carte du jeu ayant été créée.
      */
     private GameMap createMap() {
-        int taille_sprite = SPRITE_STORE.getSpriteSize();
+        int taille_sprite = spriteStore.getSpriteSize();
 
         int nb_colonnes = this.width / taille_sprite;
         int nb_lignes = this.height / taille_sprite;
@@ -205,17 +200,27 @@ public final class PacmanGame {
         // On commence par enlever tous les éléments mobiles encore présents.
         clearAnimated();
 
-        Sprite pacmanSprite = spriteStore.getSprite("pacman");
+        Sprite pacmanSprite = spriteStore.getSprite("pacman/open");
         this.player = new PacMan(this,0,0,pacmanSprite,3);
         animatedObjects.add(player);
         spawnAnimated(player);
 
         // On crée ensuite les fantômes sur la carte.
         for (int i = 0; i < nbGhosts; i++) {
-            Ghost ghost = new Ghost(this,5,5,null, Ghost.ghostColor.BLUE);
+            Sprite ghostSprite = spriteStore.getSprite("ghosts/blue/1");
+            Ghost ghost = new Ghost(this,5,5,ghostSprite, Ghost.ghostColor.BLUE);
             ghost.setHorizontalSpeed(DEFAULT_SPEED * 0.8);
             animatedObjects.add(ghost);
             spawnAnimated(ghost);
+        }
+
+        // Création des pac-gommes
+        for (Cell emptyCell: this.gameMap.getEmptyCells()) {
+            Sprite pacGommeSprite = spriteStore.getSprite("pacgum");
+            int x = emptyCell.getColumn() * spriteStore.getSpriteSize();
+            int y = emptyCell.getRow() * spriteStore.getSpriteSize();
+            PacGomme gum = new PacGomme(this, x, y, pacGommeSprite);
+            addAnimated(gum);
         }
     }
 
