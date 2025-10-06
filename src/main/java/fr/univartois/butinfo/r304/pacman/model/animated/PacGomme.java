@@ -12,28 +12,4 @@ public class PacGomme extends AbstractAnimated {
     public PacGomme(PacmanGame game, double x, double y, Sprite sprite) {
         super(game, x, y, sprite);
     }
-
-
-        // On informe le jeu qu'une pac-gomme a été consommée
-        getGame().pacGumEaten(this);
-    }
-
-    @Override
-    public void onCollisionWithGhost(Ghost ghost) {
-        // Rien à faire
-    }
-
-    public PacmanGame getGame() {
-        return game;
-    }
-
-    @Override
-    public void onCollisionWithPacGomme(PacGomme pacGomme) {
-        // Rien à faire
-    }
-
-    @Override
-    public void onCollisionWith(IAnimated other) {
-
-    }
 }
