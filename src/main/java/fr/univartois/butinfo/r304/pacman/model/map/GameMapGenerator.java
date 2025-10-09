@@ -23,7 +23,7 @@ public class GameMapGenerator {
     public GameMap generateMap() {
         // Création de la carte
         GameMap carte = new GameMap(this.height, this.width);
-
+        labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
         // Génération des contours 'wall'
         for (int i=0; i<this.width; i++) {
             carte.setAt(0, i, new Cell(wall));
