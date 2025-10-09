@@ -11,9 +11,13 @@ public class GameMapGenerator {
     private final Wall wall = new Wall(wallSprite);
     private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
 
+    //  Lien avec labyrinthGneenrator ajouté
+    private final LabyrinthGenerator labyrinthGenerator;
+
     public GameMapGenerator(int width, int height) {
         this.width = width;
         this.height = height;
+        this.labyrinthGenerator = new LabyrinthGenerator(width, height); // lien créé ici
     }
 
     public GameMap generateMap() {
