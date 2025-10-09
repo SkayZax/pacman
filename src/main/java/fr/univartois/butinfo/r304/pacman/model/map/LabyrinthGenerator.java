@@ -1,5 +1,8 @@
 package fr.univartois.butinfo.r304.pacman.model.map;
 
+import fr.univartois.butinfo.r304.pacman.view.Sprite;
+import fr.univartois.butinfo.r304.pacman.view.SpriteStore;
+
 import java.util.Random;
 
 public class LabyrinthGenerator {
@@ -10,13 +13,17 @@ public class LabyrinthGenerator {
         SPIRALE,
         ALEATOIRE
     }
-
+    private final SpriteStore SPRITE_STORE = new SpriteStore();
+    private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
+    private final Sprite wallSprite = SPRITE_STORE.getSprite("wall");
     private final int width;
     private final int height;
+    private final GameMap map;
 
-    public LabyrinthGenerator(int width, int height) {
+    public LabyrinthGenerator(int width, int height,GameMap map) {
         this.width = width;
         this.height = height;
+        this.map = map;
     }
 
     /**
@@ -27,7 +34,7 @@ public class LabyrinthGenerator {
     public int[][] generateLabyrinth(LabyrinthType type) {
         switch (type) {
             case SIMPLE:
-                return generateSimple();
+                 generateSimple();
             case COMPLEXE:
                 return generateComplex();
             case SPIRALE:
@@ -39,19 +46,7 @@ public class LabyrinthGenerator {
         }
     }
 
-    private int[][] generateSimple() {
-        int[][] grid = new int[height][width];
-        // Murs autour
-        for (int i = 0; i < height; i++) {
-            grid[i][0] = 1;
-            grid[i][width - 1] = 1;
-        }
-        for (int j = 0; j < width; j++) {
-            grid[0][j] = 1;
-            grid[height - 1][j] = 1;
-        }
-        return grid;
-    }
+
 
     private int[][] generateComplex() {
         int[][] grid = new int[height][width];
@@ -64,6 +59,21 @@ public class LabyrinthGenerator {
         return grid;
     }
 
+    private void generateSimple() {
+        int h = map.getHeight();
+        int w = map.getWidth();
+
+        for (int i = 1 ; i< h - 1 ; i+=2){
+            for (int j = 1; j < w - 1; j+=2){
+                if ((i + j) % 2 == 0) {
+                    map.setAt(i, j, new Cell(wallSprite)); // mur
+                } else {
+                    map.setAt(i, j, new Cell(pathSprite));
+                }
+            }
+        }
+
+    }
     private int[][] generateSpiral() {
         int[][] grid = new int[height][width];
         int top = 0, bottom = height - 1, left = 0, right = width - 1;

@@ -12,31 +12,21 @@ public class GameMapGenerator {
     private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
 
     //  Lien avec labyrinthGneenrator ajouté
-    private final LabyrinthGenerator labyrinthGenerator;
+
 
     public GameMapGenerator(int width, int height) {
         this.width = width;
         this.height = height;
-        this.labyrinthGenerator = new LabyrinthGenerator(width, height); // lien créé ici
+         // lien créé ici
     }
 
     public GameMap generateMap() {
         // Création de la carte
         GameMap carte = new GameMap(this.height, this.width);
+        LabyrinthGenerator labyrinthGenerator = new LabyrinthGenerator(this.height,this.width,carte);
 
-        // Génération du labyrinthe
-        int[][] laby = labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
 
         //  Application du labyrinthe sur la carte
-        for (int i = 0; i < this.height; i++) {
-            for (int j = 0; j < this.width; j++) {
-                if (laby[i][j] == 1) {
-                    carte.setAt(i, j, new Cell(wall)); // Mur
-                } else {
-                    carte.setAt(i, j, new Cell(pathSprite)); // Chemin
-                }
-            }
-        }
 
         // Génération des contours 'wall'
         for (int i=0; i<this.width; i++) {
@@ -58,6 +48,8 @@ public class GameMapGenerator {
                 carte.setAt(i, j, new Cell(pathSprite));
             }
         }
+
+        labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
 
         // Renvoie de la carte
         return carte;
