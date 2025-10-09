@@ -1,6 +1,9 @@
 package fr.univartois.butinfo.r304.pacman.model.map;
 
+import java.util.Random;
+
 public class LabyrinthGenerator {
+
     public enum LabyrinthType {
         SIMPLE,
         COMPLEXE,
@@ -16,24 +19,29 @@ public class LabyrinthGenerator {
         this.height = height;
     }
 
+    /**
+     * Génère un labyrinthe sous forme d'une matrice d'entiers.
+     * 1 = mur
+     * 0 = chemin
+     */
     public int[][] generateLabyrinth(LabyrinthType type) {
         switch (type) {
             case SIMPLE:
-                return generateSimpleLabyrinth();
+                return generateSimple();
             case COMPLEXE:
-                return generateComplexLabyrinth();
+                return generateComplex();
             case SPIRALE:
-                return generateSpiralLabyrinth();
+                return generateSpiral();
             case ALEATOIRE:
-                return generateRandomLabyrinth();
+                return generateRandom();
             default:
                 throw new IllegalArgumentException("Type de labyrinthe inconnu");
         }
     }
 
-    private int[][] generateSimpleLabyrinth() {
+    private int[][] generateSimple() {
         int[][] grid = new int[height][width];
-        // Exemple : murs sur les bords
+        // Murs autour
         for (int i = 0; i < height; i++) {
             grid[i][0] = 1;
             grid[i][width - 1] = 1;
@@ -45,20 +53,18 @@ public class LabyrinthGenerator {
         return grid;
     }
 
-    private int[][] generateComplexLabyrinth() {
+    private int[][] generateComplex() {
         int[][] grid = new int[height][width];
-        // Exemple : motif en damier
+        // Motif en damier
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
-                if ((i + j) % 2 == 0) {
-                    grid[i][j] = 1;
-                }
+                if ((i + j) % 2 == 0) grid[i][j] = 1;
             }
         }
         return grid;
     }
 
-    private int[][] generateSpiralLabyrinth() {
+    private int[][] generateSpiral() {
         int[][] grid = new int[height][width];
         int top = 0, bottom = height - 1, left = 0, right = width - 1;
         while (top <= bottom && left <= right) {
@@ -74,9 +80,9 @@ public class LabyrinthGenerator {
         return grid;
     }
 
-    private int[][] generateRandomLabyrinth() {
+    private int[][] generateRandom() {
         int[][] grid = new int[height][width];
-        java.util.Random rand = new java.util.Random();
+        Random rand = new Random();
         for (int i = 0; i < height; i++) {
             for (int j = 0; j < width; j++) {
                 grid[i][j] = rand.nextInt(2); // 0 ou 1

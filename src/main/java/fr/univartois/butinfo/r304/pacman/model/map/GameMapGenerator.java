@@ -23,7 +23,21 @@ public class GameMapGenerator {
     public GameMap generateMap() {
         // Création de la carte
         GameMap carte = new GameMap(this.height, this.width);
-        labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
+
+        // Génération du labyrinthe
+        int[][] laby = labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
+
+        //  Application du labyrinthe sur la carte
+        for (int i = 0; i < this.height; i++) {
+            for (int j = 0; j < this.width; j++) {
+                if (laby[i][j] == 1) {
+                    carte.setAt(i, j, new Cell(wall)); // Mur
+                } else {
+                    carte.setAt(i, j, new Cell(pathSprite)); // Chemin
+                }
+            }
+        }
+
         // Génération des contours 'wall'
         for (int i=0; i<this.width; i++) {
             carte.setAt(0, i, new Cell(wall));
