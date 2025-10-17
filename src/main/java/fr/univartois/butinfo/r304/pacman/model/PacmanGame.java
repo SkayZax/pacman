@@ -353,7 +353,7 @@ public final class PacmanGame {
     }
 
     /**
-     * Supprime tous les objets animé dans le jeu.
+     * Supprime tous les objets animés dans le jeu.
      */
     private void clearAnimated() {
         for (IAnimated animated : animatedObjects) {
