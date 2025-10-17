@@ -327,24 +327,24 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°1 - TP n°3
 
-| Fonctionnalité                             | Terminée ? | Auteur(s)      |
-| ------------------------------------------ |------|----------------|
-| Gestion des collisions spécifiques         |      |                |
-| Représentation des pac-gommes              | x    | Hugo Cossart   |
-| Représentation de Pac-Man                  | x    | Mathis Poirier |
-| Intégration de Pac-Man dans la partie      | x    | Hugo Cossart   |
-| Représentation des fantômes                | x    | Loïck Davi     |
-| Intégration des fantômes dans la partie    | x    | Loïck Davi     |
-| Création de la carte du jeu                | x    | Aya Khemmou    |
-| Ajout des pac-gommes sur la carte          | x    | Hugo Cossart    |
+| Fonctionnalité                             | Terminée ? | Auteur(s)                  |
+| ------------------------------------------ |------------|----------------------------|
+| Gestion des collisions spécifiques         | x          | Hugo Cossart - Aya Khemmou |
+| Représentation des pac-gommes              | x          | Hugo Cossart               |
+| Représentation de Pac-Man                  | x          | Mathis Poirier             |
+| Intégration de Pac-Man dans la partie      | x          | Hugo Cossart               |
+| Représentation des fantômes                | x          | Loïck Davi                 |
+| Intégration des fantômes dans la partie    | x          | Loïck Davi                 |
+| Création de la carte du jeu                | x          | Aya Khemmou                |
+| Ajout des pac-gommes sur la carte          | x          | Hugo Cossart               |
 
 ### Jalon n°2 - TP n°4
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Variantes de génération de labyrinthe      |                        |            |                                               |
-| Complétion d'un labyrinthe existant        |                        |            |                                               |
-| Variantes de déplacement pour les fantômes |                        |            |                                               |
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)   |
+| ------------------------------------------ | ---------------------- |------------|-------------|
+| Variantes de génération de labyrinthe      |                        | x          | Aya Khemmou |
+| Complétion d'un labyrinthe existant        |                        |            |             |
+| Variantes de déplacement pour les fantômes |                        |            | Loïck Davi  |
 
 ### Jalon n°3 - TP n°5
 
