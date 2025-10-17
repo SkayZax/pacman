@@ -9,6 +9,7 @@ public class LabyrinthGenerator {
 
     public enum LabyrinthType {
         SIMPLE,
+        MOYEN,
         COMPLEXE,
         SPIRALE,
         ALEATOIRE
@@ -16,6 +17,7 @@ public class LabyrinthGenerator {
     private final SpriteStore SPRITE_STORE = new SpriteStore();
     private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
     private final Sprite wallSprite = SPRITE_STORE.getSprite("wall");
+    private final Wall wall = new Wall(wallSprite);
     private final int width;
     private final int height;
     private final GameMap map;
@@ -34,7 +36,11 @@ public class LabyrinthGenerator {
     public int[][] generateLabyrinth(LabyrinthType type) {
         switch (type) {
             case SIMPLE:
-                 generateSimple();
+                generateSimple();
+                return null;
+            case MOYEN:
+                generateMedium();
+                return null;
             case COMPLEXE:
                 return generateComplex();
             case SPIRALE:
@@ -46,17 +52,22 @@ public class LabyrinthGenerator {
         }
     }
 
-
-
     private int[][] generateComplex() {
-        int[][] grid = new int[height][width];
-        // Motif en damier
-        for (int i = 0; i < height; i++) {
-            for (int j = 0; j < width; j++) {
-                if ((i + j) % 2 == 0) grid[i][j] = 1;
+        int h = map.getHeight();
+        int w = map.getWidth();
+
+        for (int i = 1; i < h - 1; i++) {
+            for (int j = 1; j < w - 1; j++) {
+                if ((i + j) % 2 == 0 && (i % 3 == 0 || j % 4 == 0)) {
+                    map.setAt(i, j, new Cell(wall)); // murs plus denses
+                } else if ((i * j) % 5 == 0) {
+                    map.setAt(i, j, new Cell(wall));
+                } else {
+                    map.setAt(i, j, new Cell(pathSprite));
+                }
             }
         }
-        return grid;
+        return null;
     }
 
     private void generateSimple() {
@@ -66,7 +77,7 @@ public class LabyrinthGenerator {
         for (int i = 1 ; i< h - 1 ; i+=3){
             for (int j = 1; j < w - 1; j+=3){
                 if ((i + j) % 2 == 0) {
-                    map.setAt(i, j, new Cell(wallSprite)); // mur
+                    map.setAt(i, j, new Cell(wall)); // mur
                 } else {
                     map.setAt(i, j, new Cell(pathSprite));
                 }
@@ -74,6 +85,22 @@ public class LabyrinthGenerator {
         }
 
     }
+
+    private void generateMedium() {
+        int h = map.getHeight();
+        int w = map.getWidth();
+
+        for (int i = 1; i < h - 1; i += 2) {
+            for (int j = 1; j < w - 1; j += 2) {
+                if ((i + j) % 3 == 0) {
+                    map.setAt(i, j, new Cell(wall)); // mur un peu plus fréquent
+                } else {
+                    map.setAt(i, j, new Cell(pathSprite));
+                }
+            }
+        }
+    }
+
     private int[][] generateSpiral() {
         int[][] grid = new int[height][width];
         int top = 0, bottom = height - 1, left = 0, right = width - 1;
@@ -101,3 +128,4 @@ public class LabyrinthGenerator {
         return grid;
     }
 }
+
