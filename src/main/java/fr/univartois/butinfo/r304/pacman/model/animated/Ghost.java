@@ -9,22 +9,6 @@ import java.util.Random;
 
 public class Ghost extends AbstractAnimated {
 
-    public enum ghostColor{
-        RED("red"),
-        PINK("pink"),
-        BLUE("BLUE");
-        private final String colorName;
-
-        private ghostColor(String colorName) {
-            this.colorName = colorName;
-        }
-
-        public String getColorName() {
-            return colorName;
-        }
-
-
-    }
 
     /**
      * Crée une nouvelle instance de AbstractAnimated.
@@ -36,16 +20,19 @@ public class Ghost extends AbstractAnimated {
      */
 
 
-    private final ghostColor color;
+    private final GhostColor color;
+    private double speed;
+    private int steps = 0;
+    private Random random = new Random();
 
-    public  Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite,ghostColor color) {
+    public  Ghost(PacmanGame game, double xPosition, double yPosition, Sprite sprite,GhostColor color,double speed) {
         super(game, xPosition, yPosition, sprite);
         this.color = color;
-    }
+        this.speed = speed;    }
 
 
 
-    public ghostColor getColor() {
+    public GhostColor getColor() {
         return color;
     }
 
@@ -58,21 +45,38 @@ public class Ghost extends AbstractAnimated {
 
 
     @Override
-    public void onDespawn() {
+    public boolean onStep(long delta) {
+        steps++;
 
+        
+        if (steps >= 60) {
+            steps = 0;
+
+            if (random.nextBoolean()) {
+                
+                setVerticalSpeed(0);
+                setHorizontalSpeed(random.nextBoolean() ? this.speed : -this.speed);
+            } else {
+                
+                setHorizontalSpeed(0);
+                setVerticalSpeed(random.nextBoolean() ? this.speed : -this.speed);
+            }
+        }
+        
+        return super.onStep(delta);
     }
 
+    
+    public double getSpeed() {
+        return this.speed;
+    }
 
+    
+    public void setSpeed(int speed) {
+        this.speed = speed;
 
-
-
-
-
-
-
-
-
-
+    }
+    
 
 
 }

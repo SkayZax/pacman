@@ -1,6 +1,7 @@
 package fr.univartois.butinfo.r304.pacman.model;
 
 import fr.univartois.butinfo.r304.pacman.model.animated.AbstractAnimated;
+import fr.univartois.butinfo.r304.pacman.model.animated.Ghost;
 import fr.univartois.butinfo.r304.pacman.model.animated.PacGomme;
 import fr.univartois.butinfo.r304.pacman.view.Sprite;
 import javafx.beans.property.IntegerProperty;
@@ -55,8 +56,13 @@ public class PacMan extends AbstractAnimated {
             //instanceof c'st pour en gros quand PacGomme verifié avec true et false
             addScore(10);
         }
-        if (other instanceof ghost){
+        if (other instanceof Ghost){
             setLife(getLife()-1);
+            if (getLife() > 0) {
+                setX(5*game.getSpriteStore().getSpriteSize());
+                setY(7*game.getSpriteStore().getSpriteSize());
+
+            }
         }
         if(getLife() == 0){
             game.playerIsDead();
