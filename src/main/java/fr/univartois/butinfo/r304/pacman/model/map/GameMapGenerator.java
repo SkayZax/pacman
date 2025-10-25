@@ -11,14 +11,22 @@ public class GameMapGenerator {
     private final Wall wall = new Wall(wallSprite);
     private final Sprite pathSprite = SPRITE_STORE.getSprite("path");
 
+    //  Lien avec labyrinthGneenrator ajouté
+
+
     public GameMapGenerator(int width, int height) {
         this.width = width;
         this.height = height;
+         // lien créé ici
     }
 
     public GameMap generateMap() {
         // Création de la carte
         GameMap carte = new GameMap(this.height, this.width);
+        LabyrinthGenerator labyrinthGenerator = new LabyrinthGenerator(this.height,this.width,carte);
+
+
+        //  Application du labyrinthe sur la carte
 
         // Génération des contours 'wall'
         for (int i=0; i<this.width; i++) {
@@ -40,6 +48,8 @@ public class GameMapGenerator {
                 carte.setAt(i, j, new Cell(pathSprite));
             }
         }
+
+        labyrinthGenerator.generateLabyrinth(LabyrinthGenerator.LabyrinthType.SIMPLE);
 
         // Renvoie de la carte
         return carte;

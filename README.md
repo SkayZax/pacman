@@ -340,11 +340,11 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°2 - TP n°4
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)   |
-| ------------------------------------------ | ---------------------- |------------|-------------|
-| Variantes de génération de labyrinthe      |                        | x          | Aya Khemmou |
-| Complétion d'un labyrinthe existant        |                        |            |             |
-| Variantes de déplacement pour les fantômes |                        |            | Loïck Davi  |
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)    |
+| ------------------------------------------ | ---------------------- |------------|--------------|
+| Variantes de génération de labyrinthe      |                        | x          | Aya Khemmou  |
+| Complétion d'un labyrinthe existant        |                        |            | Hugo, Mathis |
+| Variantes de déplacement pour les fantômes |                        |            | Loïck Davi   |
 
 ### Jalon n°3 - TP n°5
 
