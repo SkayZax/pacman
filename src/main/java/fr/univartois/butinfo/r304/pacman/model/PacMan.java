@@ -57,8 +57,12 @@ public class PacMan extends AbstractAnimated {
             addScore(10);
         }
         if (other instanceof Ghost){
-            other.setDestroyed(true);
             setLife(getLife()-1);
+            if (getLife() > 0) {
+                setX(5*game.getSpriteStore().getSpriteSize());
+                setY(7*game.getSpriteStore().getSpriteSize());
+
+            }
         }
         if(getLife() == 0){
             game.playerIsDead();
