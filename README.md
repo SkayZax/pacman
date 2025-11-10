@@ -349,7 +349,7 @@ PacmanController o-- "1" PacmanGame
 ### Jalon n°3 - TP n°5
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)      |
-| ------------------------------------------ |------------------------| ---------- |----------------|
+| ------------------------------------------ |------------------------|------------|----------------|
 | Pac-Man vulnérable                         | Stratégie              |            | Aya Khemmou    |
 | Pac-Man invulnérable                       | Stratégie              |            | Aya Khemmou    |
 | Fantômes vulnérables                       | Stratégie              |            | Loïck Davi     |
@@ -357,7 +357,7 @@ PacmanController o-- "1" PacmanGame
 | Fantômes presque invulnérables             | Stratégie              |            | Loïck Davi     |
 | Fantômes invulnérables                     | Stratégie              |            | Loïck Davi     |
 | Réutilisation des fantômes existants       | Factory                |            | Hugo Cossart   |
-| Ajout des méga-gommes                      | Observateur            |            | Mathis Poirier |
+| Ajout des méga-gommes                      | Observateur            | x          | Mathis Poirier |
 
 ### Jalon n°4 - TP n°6
 
