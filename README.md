@@ -348,16 +348,16 @@ PacmanController o-- "1" PacmanGame
 
 ### Jalon n°3 - TP n°5
 
-| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ |------------------------| ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         | Stratégie              |            |                                               |
-| Pac-Man invulnérable                       | Stratégie              |            |                                               |
-| Fantômes vulnérables                       | Stratégie              |            |                                               |
-| Fantômes fuyants                           | Observateur            |            |                                               |
-| Fantômes presque invulnérables             | Stratégie              |            |                                               |
-| Fantômes invulnérables                     | Stratégie              |            |                                               |
-| Réutilisation des fantômes existants       | Factory                |            |                                               |
-| Ajout des méga-gommes                      | Observateur            |            |                                               |
+| Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)      |
+| ------------------------------------------ |------------------------| ---------- |----------------|
+| Pac-Man vulnérable                         | Stratégie              |            | Aya Khemmou    |
+| Pac-Man invulnérable                       | Stratégie              |            | Aya Khemmou    |
+| Fantômes vulnérables                       | Stratégie              |            | Loïck Davi     |
+| Fantômes fuyants                           | Observateur            |            | Loïck Davi     |
+| Fantômes presque invulnérables             | Stratégie              |            | Loïck Davi     |
+| Fantômes invulnérables                     | Stratégie              |            | Loïck Davi     |
+| Réutilisation des fantômes existants       | Factory                |            | Hugo Cossart   |
+| Ajout des méga-gommes                      | Observateur            |            | Mathis Poirier |
 
 ### Jalon n°4 - TP n°6
 
