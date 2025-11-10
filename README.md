@@ -343,8 +343,8 @@ PacmanController o-- "1" PacmanGame
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)    |
 | ------------------------------------------ | ---------------------- |------------|--------------|
 | Variantes de génération de labyrinthe      |          Stratégie              | x          | Aya Khemmou  |
-| Complétion d'un labyrinthe existant        |          Constructeur              |            | Hugo, Mathis |
-| Variantes de déplacement pour les fantômes |          Stratégie              |            | Loïck Davi   |
+| Complétion d'un labyrinthe existant        |          Constructeur              | x          | Hugo, Mathis |
+| Variantes de déplacement pour les fantômes |          Stratégie              | x          | Loïck Davi   |
 
 ### Jalon n°3 - TP n°5
 
