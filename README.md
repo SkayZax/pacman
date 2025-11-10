@@ -342,22 +342,22 @@ PacmanController o-- "1" PacmanGame
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)    |
 | ------------------------------------------ | ---------------------- |------------|--------------|
-| Variantes de génération de labyrinthe      |                        | x          | Aya Khemmou  |
-| Complétion d'un labyrinthe existant        |                        |            | Hugo, Mathis |
-| Variantes de déplacement pour les fantômes |                        |            | Loïck Davi   |
+| Variantes de génération de labyrinthe      |          Stratégie              | x          | Aya Khemmou  |
+| Complétion d'un labyrinthe existant        |          Constructeur              |            | Hugo, Mathis |
+| Variantes de déplacement pour les fantômes |          Stratégie              |            | Loïck Davi   |
 
 ### Jalon n°3 - TP n°5
 
 | Fonctionnalité                             | Patron de Conception ? | Terminée ? | Auteur(s)                                     |
-| ------------------------------------------ | ---------------------- | ---------- | --------------------------------------------- |
-| Pac-Man vulnérable                         |                        |            |                                               |
-| Pac-Man invulnérable                       |                        |            |                                               |
-| Fantômes vulnérables                       |                        |            |                                               |
-| Fantômes fuyants                           |                        |            |                                               |
-| Fantômes presque invulnérables             |                        |            |                                               |
-| Fantômes invulnérables                     |                        |            |                                               |
-| Réutilisation des fantômes existants       |                        |            |                                               |
-| Ajout des méga-gommes                      |                        |            |                                               |
+| ------------------------------------------ |------------------------| ---------- | --------------------------------------------- |
+| Pac-Man vulnérable                         | Stratégie              |            |                                               |
+| Pac-Man invulnérable                       | Stratégie              |            |                                               |
+| Fantômes vulnérables                       | Stratégie              |            |                                               |
+| Fantômes fuyants                           | Observateur            |            |                                               |
+| Fantômes presque invulnérables             | Stratégie              |            |                                               |
+| Fantômes invulnérables                     | Stratégie              |            |                                               |
+| Réutilisation des fantômes existants       | Factory                |            |                                               |
+| Ajout des méga-gommes                      | Observateur            |            |                                               |
 
 ### Jalon n°4 - TP n°6
 
