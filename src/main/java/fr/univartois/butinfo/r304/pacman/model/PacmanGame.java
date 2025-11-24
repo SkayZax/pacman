@@ -254,6 +254,7 @@ public final class PacmanGame {
     public void moveUp() {
         stopMoving();
         player.setVerticalSpeed(-DEFAULT_SPEED);
+        player.setRotate(270);
     }
 
     /**
@@ -262,6 +263,7 @@ public final class PacmanGame {
     public void moveRight() {
         stopMoving();
         player.setHorizontalSpeed(DEFAULT_SPEED);
+        player.setRotate(0);
     }
 
     /**
@@ -270,6 +272,7 @@ public final class PacmanGame {
     public void moveDown() {
         stopMoving();
         player.setVerticalSpeed(DEFAULT_SPEED);
+        player.setRotate(90);
     }
 
     /**
@@ -278,6 +281,7 @@ public final class PacmanGame {
     public void moveLeft() {
         stopMoving();
         player.setHorizontalSpeed(-DEFAULT_SPEED);
+        player.setRotate(180);
     }
 
     /**
@@ -348,6 +352,7 @@ public final class PacmanGame {
      */
     public void removeAnimated(IAnimated object) {
         animatedObjects.remove(object);
+        movingObjects.remove(object);
         object.onDespawn();
         object.onDestruction();
     }
@@ -361,6 +366,7 @@ public final class PacmanGame {
             animated.onDestruction();
         }
         animatedObjects.clear();
+        movingObjects.clear();
     }
 
     /**
